@@ -30,5 +30,18 @@ export const WEEKLY_INTERACTIVES: ScienceInteractive[] = [
     mechanics:
       'Real-time stoichiometric analysis, limiting reactant solver, and procedural 3D molecular models with CPK color mapping.',
     concepts: ['Conservation of mass', 'Mole ratios', 'Limiting reactants', 'Molar mass', 'Percent yield']
+  },
+  {
+    id: 'circuits',
+    title: 'Electric Circuit Loop',
+    route: '/circuits',
+    week: 3,
+    date: 'November 9, 2026',
+    field: 'Physics · Electric Circuits',
+    description:
+      'Explore how charges move in an electric circuit. Zoom in to discover that copper wire is already packed with charges before closing the switch, test what happens when you cut the return path after a light bulb, and measure flow rates to see why bulbs transfer energy without consuming charges.',
+    mechanics:
+      'Discrete charge particle simulation with simultaneous uniform drift, closed-loop connectivity solver, dual flow meter counters, and live trial memory log.',
+    concepts: ['Closed-loop model', 'Pre-existing mobile charges', 'Charge conservation', 'Electric current', 'Simultaneous drift']
   }
 ];

@@ -19,6 +19,7 @@ import CuratedResources from './components/CuratedResources';
 import TitrationLab from './components/TitrationLab';
 import GravitySlingshotPage from './components/GravitySlingshotPage';
 import MolarCruciblePage from './components/MolarCruciblePage';
+import CircuitLoopPage from './components/CircuitLoopPage';
 import InteractivesPage from './components/InteractivesPage';
 import JoinPage from './components/JoinPage';
 import AdminHub from './components/AdminHub';
@@ -119,13 +120,14 @@ export default function App() {
   const isTitrationPage = pathname === '/titration' || pathname === '/titration/' || pathname.startsWith('/titration');
   const isSlingshotPage = pathname === '/slingshot' || pathname === '/slingshot/' || pathname.startsWith('/slingshot');
   const isCruciblePage = pathname === '/crucible' || pathname === '/crucible/' || pathname.startsWith('/crucible');
+  const isCircuitPage = pathname === '/circuits' || pathname === '/circuits/' || pathname.startsWith('/circuits') || pathname === '/circuit' || pathname.startsWith('/circuit');
   const isJoinPage = pathname === '/join' || pathname.startsWith('/join');
   // Deliberately not linked from anywhere in the app (same as /titration and
   // /join being reachable but un-navigated-to) — an admin gets this URL
   // directly, not through the nav. See CLAUDE.md's Admin Hub section.
   const isAdminPage = pathname === '/admin' || pathname.startsWith('/admin');
   const isEcologyPage = pathname === '/ecology' || pathname === '/ecology/' || pathname.startsWith('/ecology');
-  const isHomeHero = currentTab === 'home' && !isTitrationPage && !isSlingshotPage && !isCruciblePage && !isJoinPage && !isAdminPage && !isEcologyPage;
+  const isHomeHero = currentTab === 'home' && !isTitrationPage && !isSlingshotPage && !isCruciblePage && !isCircuitPage && !isJoinPage && !isAdminPage && !isEcologyPage;
   // Drives the Hero scroll sequence across moments. Only active
   // (listens for wheel/touch/key input, locks document scroll) while
   // isHomeHero is true.
@@ -142,6 +144,10 @@ export default function App() {
     }
     if (tab === 'crucible') {
       navigateTo('/crucible');
+      return;
+    }
+    if (tab === 'circuits' || tab === 'circuit') {
+      navigateTo('/circuits');
       return;
     }
     navigateTo(TAB_PATHS[tab] ?? '/', tab);
@@ -606,6 +612,14 @@ export default function App() {
           userProfile={userProfile}
           onUpdateXp={handleUpdateXp}
           onNavigateHome={() => navigateTo('/', 'home')}
+          onOpenJoin={() => navigateTo('/join')}
+          onOpenLogin={() => setShowLoginModal(true)}
+        />
+      ) : isCircuitPage ? (
+        <CircuitLoopPage
+          userProfile={userProfile}
+          onUpdateXp={handleUpdateXp}
+          onNavigateHome={() => navigateTo('/interactives', 'interactives')}
           onOpenJoin={() => navigateTo('/join')}
           onOpenLogin={() => setShowLoginModal(true)}
         />

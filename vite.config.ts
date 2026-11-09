@@ -16,6 +16,8 @@ function spaFallbackPlugin(): Plugin {
           'titration',
           'slingshot',
           'crucible',
+          'circuits',
+          'circuit',
           'interactives',
           'admin',
           'join',

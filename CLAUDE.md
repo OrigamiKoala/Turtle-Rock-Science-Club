@@ -61,7 +61,7 @@ Google Sheet ──[🐢 Website ▸ Publish]──▶ hidden _Published tab (JS
   - **CRITICAL**: Sender automation on confirmation link click MUST **Copy** subscriber to **Confirmed** (never Move, which wipes audience groups).
   - Campaigns MUST target `(Audience Group) AND Confirmed` segment.
 - **Credentials**: `SENDER_API_TOKEN`, `SENDER_FROM_NAME`, `SENDER_REPLY_EMAIL` stored in Script Properties.
-- **Templates & Issues**: Stored in `docs/newsletter/` (e.g. `06-scioly-tryouts.html`, `07-post-tryouts-halloween.html`, `07-lab-log-entry.html`, `08-team-training-crucible.html`, `08-lab-log-entry.html`, `confirm-subscription.html`). Each issue pairs an email HTML file with an in-site modal entry (`XX-lab-log-entry.html`).
+- **Templates & Issues**: Stored in `docs/newsletter/` (e.g. `06-scioly-tryouts.html`, `07-post-tryouts-halloween.html`, `07-lab-log-entry.html`, `08-team-training-crucible.html`, `08-lab-log-entry.html`, `09-circuit-loop-team-training.html`, `09-lab-log-entry.html`, `confirm-subscription.html`). Each issue pairs an email HTML file with an in-site modal entry (`XX-lab-log-entry.html`).
 - **Weekly Science Interactive Feature**: Every newsletter issue includes a dedicated interactive spotlight for a web-based science simulator or game on `trscienceclub.org` (e.g. `/slingshot`, `/titration`, `/ecology`). Copy must remain honest, clear, kid-friendly, and free of promotional marketing fluff.
 - **Newsletter Generator Skill**: `.agents/skills/trsc-newsletter-generator/` manages automated generation from `docs/schedule.md`, including hero art, in-depth conceptual science deep dives, tidbits, science news, and interactive spotlight cards. Reference templates live in `.agents/skills/trsc-newsletter-generator/references/` (`template.html` for email, `entry-template.html` for web log modal).
 
@@ -156,6 +156,21 @@ Google Sheet ──[🐢 Website ▸ Publish]──▶ hidden _Published tab (JS
 - Each interactive entry provides week number, release date, scientific discipline/topic, honest mechanical description, core concepts, and direct launch button.
 - Week 1: Gravity Slingshot (`/slingshot`).
 - Week 2: Molar Crucible (`/crucible`).
+- Week 3: Electric Circuit Loop (`/circuits`).
+
+## Electric Circuit Loop (`/circuits`)
+
+- Standalone interactive page (`src/components/CircuitLoopPage.tsx`, `src/components/circuits/`).
+- Explores the **Electric Circuit Closed-Loop Model** (Middle School, Grades 6–7), disproving the "fuel in an empty pipe" and "bulb consumes charges" misconceptions.
+- High-DPI Canvas simulation of 80 mobile charges moving through an unbroken rectangular loop with knife switches, incandescent filament glow, digital flow meters, microscope zoom into copper lattice, and jumper wire completion.
+- 4 progressive stages:
+  - Stage 1: Inside the Wire (magnifier reveals pre-packed jiggling charges in copper before switch closes)
+  - Stage 2: The Return Switch (opening Switch B after the bulb halts charges everywhere instantly)
+  - Stage 3: The Flow Meters (entrance rate = exit rate, disproving charge attenuation)
+  - Stage 4: Complete the Loop (jumper wire completes the unbroken ring to light two bulbs)
+- Progress: `tr_sc_circuit_progress` = `{completed: number[]}` saved in `localStorage`; awards 15 XP per solved stage when logged in.
+- Test hook: `window.__sim` (`getState`, `setState`, `step`, `toggleSwitch`, `toggleJumper`, `selectOption`, `setStage`, `recordTrial`, `reset`).
+- Verify: `npm run test:circuits` (`scripts/check-circuits.mjs`): checks simulation physics invariants, charge conservation, vocabulary scheduling, middle school reading length constraints ($\le 18$ words, no exclamation marks), hint separation, and stage walkthrough.
 
 ## Molar Crucible (`/crucible`)
 

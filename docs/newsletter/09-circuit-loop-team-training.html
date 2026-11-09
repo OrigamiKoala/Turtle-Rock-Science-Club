@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turtle Rock Science Club · Closed Loops &amp; Electric Circuit Lab</title>
+  <!--[if mso]><style>body,table,td,a{font-family:Arial,Helvetica,sans-serif !important}</style><![endif]-->
+  <style>
+    /* Sender.net strips <style> in some clients — critical styles are inlined below. */
+    body,
+    table,
+    td,
+    p,
+    a {
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    @media only screen and (max-width:620px) {
+      .wrap {
+        width: 100% !important;
+      }
+
+      .px {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+      }
+
+      .stack {
+        display: block !important;
+        width: 100% !important;
+        padding-right: 0 !important;
+        padding-bottom: 14px !important;
+      }
+
+      h1 {
+        font-size: 26px !important;
+        line-height: 32px !important;
+      }
+    }
+  </style>
+</head>
+
+<body style="margin:0;padding:0;background-color:#FBF7EC;-webkit-font-smoothing:antialiased;">
+
+  <!-- preheader: shows in inbox preview, hidden in body -->
+  <div
+    style="display:none;font-size:1px;color:#FBF7EC;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;">
+    Turtle Rock Science Club Newsletter Issue No. 9 — Dive into electric circuits with our new interactive Electric Circuit Loop (/circuits)! Science Olympiad competitive training updates, the truth about electric current, room-temperature supersolids, and stable oxoboranes! ⚡🔬
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FBF7EC;">
+    <tr>
+      <td align="center" style="padding:28px 12px;">
+
+        <table role="presentation" class="wrap" width="100%" cellpadding="0" cellspacing="0" border="0"
+          style="width:100%;max-width:600px;background-color:#ffffff;border-radius:24px;overflow:hidden;box-shadow:0 8px 24px rgba(31,58,66,0.06);">
+
+          <!-- ── HEADER ─────────────────────────────────────────── -->
+          <tr>
+            <td align="center" style="background-color:#1F3A42;padding:34px 30px 30px 30px;">
+              <img src="https://trscienceclub.org/Logo.png" width="84" height="84" alt="Turtle Rock Science Club"
+                style="display:block;border:0;outline:none;text-decoration:none;width:84px;height:auto;margin-bottom:16px;">
+              <div
+                style="font-family:Georgia,'Times New Roman',serif;font-size:23px;line-height:30px;font-weight:bold;color:#ffffff;letter-spacing:-0.2px;">
+                Turtle Rock Science Club
+              </div>
+              <div
+                style="font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:16px;letter-spacing:2px;text-transform:uppercase;color:#6CC24A;padding-top:8px;">
+                ⚡ Lab Log &nbsp;&middot;&nbsp; Issue No.&nbsp;9 🔬
+              </div>
+            </td>
+          </tr>
+
+          <!-- ── FEATURED ARTWORK ────────────────────────────────── -->
+          <tr>
+            <td align="center" style="padding:0;line-height:0;font-size:0;background-color:#1F3A42;">
+              <img
+                src="https://raw.githubusercontent.com/OrigamiKoala/Turtle-Rock-Science-Club/main/public/newsletter-09-art.jpg"
+                width="600" alt="Turtle Rock Science Club Issue 9 Electric Circuit Lab and Team Training Illustration"
+                style="display:block;width:100%;max-width:600px;height:auto;border:0;outline:none;text-decoration:none;">
+            </td>
+          </tr>
+
+          <!-- ── GREETING & OVERVIEW ─────────────────────────────── -->
+          <tr>
+            <td class="px" align="left"
+              style="padding:28px 44px 0 44px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:25px;color:#3D5259;">
+              <h1
+                style="margin:0 0 8px 0;font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:36px;font-weight:bold;color:#1F3A42;letter-spacing:-0.5px;">
+                The Secret Life of Wires! ⚡🔌
+              </h1>
+
+              <p style="margin:0 0 16px 0;">Hi TRSC Families,</p>
+
+              <p style="margin:0 0 16px 0;">
+                Our competitive Science Olympiad training season is in full motion! Over the weekend, students kicked off in-person training at UC Irvine, diving into Division B and A event preparations across experimental design, physics, and life sciences. Our next in-person team session will be held this <strong>Saturday, November 14th</strong> from <strong>7:00–8:30 PM</strong> at the UCI Paul Merage School of Business (SB1).
+              </p>
+
+              <p style="margin:0 0 16px 0;">
+                With invitationals like Boyceville (Nov 29–Dec 5) and Archimedean (Dec 12) approaching, students are building collaborative event partnerships and honing their test-taking precision.
+              </p>
+
+              <p style="margin:0 0 16px 0;">
+                For our general club members, our monthly workshops will resume in January 2027. In the meantime, our weekly interactive simulations and this newsletter will keep young scientists exploring, experimenting, and mastering foundational principles!
+              </p>
+
+              <p style="margin:0 0 16px 0;">
+                Check out all our interactive tools anytime at <a href="https://trscienceclub.org/interactives" style="color:#2E7D46;text-decoration:underline;">trscienceclub.org/interactives</a>. This week's release, <strong>Electric Circuit Loop</strong>, is available at <a href="https://trscienceclub.org/circuits" style="color:#2E7D46;text-decoration:underline;">trscienceclub.org/circuits</a>!
+              </p>
+
+              <!-- ── IN-DEPTH SCIENCE DEEP DIVE ──────────────────────── -->
+              <div
+                style="font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#4C9A3A;font-weight:bold;padding-top:4px;padding-bottom:12px;">
+                ⚡ Science Deep Dive &middot; Physics &amp; Electromagnetism
+              </div>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                style="background-color:#F7FAF8;border:2px solid #DCECE0;border-radius:20px;margin-bottom:18px;">
+                <tr>
+                  <td style="padding:22px 24px;font-family:Arial,Helvetica,sans-serif;">
+                    <div
+                      style="font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:28px;font-weight:bold;color:#1F3A42;padding-bottom:12px;">
+                      Why Light Bulbs Don't "Eat" Electricity: The Truth About Closed Loops
+                    </div>
+
+                    <p style="margin:0 0 14px 0;font-size:14px;line-height:23px;color:#3D5259;">
+                      When you flip a wall switch and a lamp instantly illuminates, it feels almost magical. Most people imagine electricity like water flowing from an empty garden hose: the battery acts like a reservoir pumping electrical "fuel" down the wire, and the bulb "burns up" or consumes the electricity until nothing is left. But this common picture is completely wrong! In fact, wires are never empty, and light bulbs never consume a single electric charge.
+                    </p>
+
+                    <div style="font-size:15px;font-weight:bold;color:#1F3A42;padding-top:6px;padding-bottom:8px;">
+                      1. The Copper Wire is Already Packed with Charges
+                    </div>
+                    <p style="margin:0 0 12px 0;font-size:14px;line-height:23px;color:#3D5259;">
+                      Even when a battery is completely disconnected and a wire is sitting cold on a table, the metal is not empty. Copper atoms possess outer electrons that are held very loosely. These valence electrons detach and form a massive, free-floating <strong>sea of mobile conduction electrons</strong>. A single cubic millimeter of ordinary copper wire already contains more than $10^{19}$ (ten quintillion) free negative charges!
+                    </p>
+                    <p style="margin:0 0 14px 0;font-size:14px;line-height:23px;color:#3D5259;">
+                      Think of a circuit like a bicycle chain. The chain links are already threaded through the pedals and back wheel before you ever step on the pedals. The battery does not create or supply the chain links; it simply provides the mechanical push that makes the pre-existing chain rotate!
+                    </p>
+
+                    <div style="font-size:15px;font-weight:bold;color:#1F3A42;padding-top:6px;padding-bottom:8px;">
+                      2. Why You Can't Have One Wire: The Unbroken Loop Rule
+                    </div>
+                    <p style="margin:0 0 14px 0;font-size:14px;line-height:23px;color:#3D5259;">
+                      Why does every electrical device require at least two wires or prongs? Because electric current can only flow in an <strong>unbroken closed loop</strong>.
+                    </p>
+
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                      style="background-color:#ffffff;border:1px solid #E0ECE3;border-radius:14px;margin-bottom:14px;">
+                      <tr>
+                        <td style="padding:14px 18px;font-size:13px;line-height:21px;color:#4B6169;">
+                          <div style="font-weight:bold;color:#1F3A42;padding-bottom:4px;">
+                            The Speed-of-Light Signal vs. Snail-Paced Electrons
+                          </div>
+                          When you close a knife switch, the electric field propagates through the wire at nearly the speed of light (roughly $300,000\text{ km/s}$). Every mobile charge in the entire loop begins to nudge forward at the exact same instant! However, the actual physical drift velocity of individual electrons is surprisingly slow—often less than a millimeter per second. It is like turning on a garden hose already filled with water: water spurts out the far nozzle the very second you turn the tap.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td
+                          style="padding:14px 18px;border-top:1px solid #EAEFEA;font-size:13px;line-height:21px;color:#4B6169;">
+                          <div style="font-weight:bold;color:#1F3A42;padding-bottom:4px;">
+                            The Return Path Mystery: What Happens When Switch B Opens?
+                          </div>
+                          If you place a switch <em>after</em> the light bulb (between the bulb and the negative battery terminal) and open it, what happens? Some students guess the bulb will stay lit because electricity "already reached it." But the moment Switch B opens, the loop is severed. Charges cannot pile up into dead ends without creating enormous repulsive electrostatic forces. Current everywhere in the loop drops to zero instantaneously, and the bulb goes dark at once!
+                        </td>
+                      </tr>
+                    </table>
+
+                    <div style="font-size:15px;font-weight:bold;color:#1F3A42;padding-top:6px;padding-bottom:6px;">
+                      3. Energy Transfer vs. Charge Conservation
+                    </div>
+                    <p style="margin:0;font-size:13px;line-height:21px;color:#4B6169;">
+                      If charges aren't consumed, what makes the light bulb glow? <strong>Energy, not matter!</strong> As electrons drift through the extremely narrow, high-resistance tungsten filament of the bulb, they constantly collide with the vibrating tungsten metal atoms. These microscopic collisions transfer kinetic energy into the filament lattice, heating it to over $2,500^\circ\text{C}$ ($4,500^\circ\text{F}$) until it incandesces white-hot and emits visible light. Exactly as many electrons leave the bulb every second as enter it—the charges are simply the delivery vehicles that carry potential energy from the battery, drop it off as heat and light, and return to the battery to be pushed again!
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ── UPCOMING SCHEDULE ───────────────────────────────── -->
+          <tr>
+            <td class="px" align="left" style="padding:20px 44px 0 44px;">
+              <div
+                style="font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#4C9A3A;font-weight:bold;padding-bottom:12px;">
+                Upcoming Schedule &middot; Competitive Season
+              </div>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                style="border:1px solid #DCECE0;border-radius:14px;overflow:hidden;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#3D5259;">
+                <tr style="background-color:#F5FAF2;">
+                  <td style="padding:10px 14px;font-weight:bold;color:#1F3A42;width:30%;border-bottom:1px solid #DCECE0;">Date &amp; Time</td>
+                  <td style="padding:10px 14px;font-weight:bold;color:#1F3A42;border-bottom:1px solid #DCECE0;">Event / Milestone</td>
+                </tr>
+                <tr>
+                  <td style="padding:12px 14px;border-bottom:1px solid #EAEFEA;font-weight:bold;color:#2E7D46;">
+                    Sat, Nov 14<br><span style="font-size:11px;font-weight:normal;color:#6A8088;">7:00–8:30 PM</span>
+                  </td>
+                  <td style="padding:12px 14px;border-bottom:1px solid #EAEFEA;">
+                    <strong>SciOly Team Training Session 2</strong><br>
+                    In-person at UCI Paul Merage School of Business (SB1). Focused preparation for Circuit Lab, Crime Busters, Anatomy, Optics, and Tower builds.
+                  </td>
+                </tr>
+                <tr style="background-color:#FCFDFB;">
+                  <td style="padding:12px 14px;border-bottom:1px solid #EAEFEA;font-weight:bold;color:#2E7D46;">
+                    Sat, Nov 21<br><span style="font-size:11px;font-weight:normal;color:#6A8088;">7:00–8:30 PM</span>
+                  </td>
+                  <td style="padding:12px 14px;border-bottom:1px solid #EAEFEA;">
+                    <strong>SciOly Team Training Session 3</strong><br>
+                    Practice exam walkthroughs, partner strategy alignment, and build testing before Thanksgiving break.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:12px 14px;border-bottom:1px solid #EAEFEA;font-weight:bold;color:#2E7D46;">
+                    Nov 29 – Dec 5<br><span style="font-size:11px;font-weight:normal;color:#6A8088;">Tournament Window</span>
+                  </td>
+                  <td style="padding:12px 14px;border-bottom:1px solid #EAEFEA;">
+                    <strong>Boyceville Science Olympiad Invitational</strong><br>
+                    Online/satellite competition testing academic and laboratory event mastery across national teams.
+                  </td>
+                </tr>
+                <tr style="background-color:#FCFDFB;">
+                  <td style="padding:12px 14px;border-bottom:1px solid #EAEFEA;font-weight:bold;color:#2E7D46;">
+                    Sat, Dec 12<br><span style="font-size:11px;font-weight:normal;color:#6A8088;">Invitational</span>
+                  </td>
+                  <td style="padding:12px 14px;border-bottom:1px solid #EAEFEA;">
+                    <strong>Archimedean Science Olympiad Invitational</strong><br>
+                    Full competitive scrimmage tournament testing partner synchronization and cheat-sheet optimization.
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:12px 14px;font-weight:bold;color:#1F3A42;">
+                    January 2027<br><span style="font-size:11px;font-weight:normal;color:#6A8088;">Monthly Sessions</span>
+                  </td>
+                  <td style="padding:12px 14px;">
+                    <strong>General Science Workshops Resume</strong><br>
+                    Monthly weekend science exploration sessions open to all club students: Chemistry (SB2-112), Earth Science (SB2-117), Computer Science (SB2-122).
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ── SCIENCE TIDBITS ─────────────────────────────────── -->
+          <tr>
+            <td class="px" align="left" style="padding:32px 44px 0 44px;">
+              <div
+                style="font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#4C9A3A;font-weight:bold;padding-bottom:12px;">
+                Science Tidbits
+              </div>
+
+              <!-- TIDBIT 1 -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                style="border:2px solid #EAF0F1;border-radius:18px;margin-bottom:14px;">
+                <tr>
+                  <td style="padding:18px 22px;font-family:Arial,Helvetica,sans-serif;">
+                    <div
+                      style="font-size:12px;font-weight:bold;letter-spacing:0.6px;color:#4C9A3A;text-transform:uppercase;padding-bottom:5px;">
+                      Physics &middot; Circuit Lab &amp; Superconductivity
+                    </div>
+                    <div
+                      style="font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:25px;font-weight:bold;color:#1F3A42;padding-bottom:8px;">
+                      Zero-Resistance Magic: How Superconductors Float Floating Trains!
+                    </div>
+                    <div style="font-size:14px;line-height:22px;color:#4B6169;">
+                      In everyday copper wires, moving electrons constantly bump into vibrating metal atoms, converting valuable electrical energy into wasted heat. But in 1911, Dutch physicist Heike Kamerlingh Onnes chilled mercury down near absolute zero ($-452^\circ\text{F}$) and discovered something astonishing: its electrical resistance dropped to exactly zero! In this quantum state, electrons bind into synchronized pairs called Cooper pairs that glide through crystal lattices without losing a single joule of energy. Even cooler, superconductors completely expel magnetic fields (the <strong>Meissner effect</strong>), locking magnetic lines in place so that heavy magnets can levitate silently in mid-air—the core principle powering high-speed Maglev bullet trains!
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- TIDBIT 2 -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                style="border:2px solid #EAF0F1;border-radius:18px;margin-bottom:14px;">
+                <tr>
+                  <td style="padding:18px 22px;font-family:Arial,Helvetica,sans-serif;">
+                    <div
+                      style="font-size:12px;font-weight:bold;letter-spacing:0.6px;color:#4C9A3A;text-transform:uppercase;padding-bottom:5px;">
+                      Forensic Chemistry &middot; Crime Busters &amp; Fingerprints
+                    </div>
+                    <div
+                      style="font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:25px;font-weight:bold;color:#1F3A42;padding-bottom:8px;">
+                      Invisible Clues: How Boiling Superglue Catches Real Suspects!
+                    </div>
+                    <div style="font-size:14px;line-height:22px;color:#4B6169;">
+                      When you touch a glass cup or plastic bottle, your fingertip leaves behind microscopic traces of skin oils, water, and amino acids. These latent fingerprints are completely invisible to the naked eye. In Science Olympiad Crime Busters and professional crime laboratories, forensic scientists reveal these hidden marks using <strong>cyanoacrylate fuming</strong>—literally evaporating ordinary superglue inside a sealed chamber! As gaseous cyanoacrylate molecules contact the moisture and amino acids along the friction ridges, they rapidly polymerize into durable, white acrylic plastic ribbons, permanently freezing an unforgeable fingerprint pattern for examination!
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- TIDBIT 3 -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                style="border:2px solid #EAF0F1;border-radius:18px;margin-bottom:6px;">
+                <tr>
+                  <td style="padding:18px 22px;font-family:Arial,Helvetica,sans-serif;">
+                    <div
+                      style="font-size:12px;font-weight:bold;letter-spacing:0.6px;color:#4C9A3A;text-transform:uppercase;padding-bottom:5px;">
+                      Atmospheric Physics &middot; Upper-Atmospheric Electricity
+                    </div>
+                    <div
+                      style="font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:25px;font-weight:bold;color:#1F3A42;padding-bottom:8px;">
+                      Red Sprites &amp; Blue Jets: The Secret Lightning Above Thunderstorms!
+                    </div>
+                    <div style="font-size:14px;line-height:22px;color:#4B6169;">
+                      During severe thunderstorms, we usually watch lightning strike downward from clouds to the ground. But 50 miles straight up in the ionosphere and mesosphere, nature unleashes an entirely different electrical spectacle known as <strong>Transient Luminous Events</strong>! The most breathtaking are <strong>Red Sprites</strong>—enormous, jellyfish-shaped bursts of crimson luminescence spanning up to 30 miles across. Triggered when powerful positive lightning strikes neutralize charge in clouds below, the resulting electrical field ionizes atmospheric nitrogen molecules high above. Because they flash for only a few milliseconds, they were dismissed as pilot folklore until first captured by research cameras in 1989!
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ── IN THE NEWS ────────────────────────────────────── -->
+          <tr>
+            <td class="px" align="left" style="padding:32px 44px 0 44px;">
+              <div
+                style="font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#4C9A3A;font-weight:bold;padding-bottom:12px;">
+                In the News
+              </div>
+
+              <!-- NEWS ITEM 1 -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                style="border:2px solid #EAF0F1;border-radius:18px;margin-bottom:14px;">
+                <tr>
+                  <td style="padding:18px 22px;font-family:Arial,Helvetica,sans-serif;">
+                    <div
+                      style="font-size:12px;font-weight:bold;letter-spacing:0.6px;color:#4C9A3A;text-transform:uppercase;padding-bottom:5px;">
+                      Quantum Physics &middot; Exotic Matter
+                    </div>
+                    <div
+                      style="font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:25px;font-weight:bold;color:#1F3A42;padding-bottom:8px;">
+                      Physicists Create Room-Temperature "Supersolid" Quantum Matter!
+                    </div>
+                    <div style="font-size:14px;line-height:22px;color:#4B6169;padding-bottom:12px;">
+                      A supersolid is one of the strangest phases in quantum mechanics—a material that simultaneously possesses the rigid, orderly atomic pattern of a crystal and the frictionless, zero-viscosity flow of a superfluid liquid. For decades, supersolids could only exist in delicate gas clouds chilled within millionths of a degree of absolute zero. In a groundbreaking study published in <em>Science Advances</em>, researchers from the University of Warsaw, IBM Research Zurich, and CNRS demonstrated a stable supersolid state at room temperature by trapping hybrid light-matter particles called exciton-polaritons inside an optical microcavity, opening new horizons for optical and neuromorphic computing!
+                    </div>
+                    <div>
+                      <a href="https://www.sciencedaily.com/releases/2026/11/261103091422.htm" target="_blank"
+                        style="color:#2E7D46;font-weight:bold;font-size:14px;text-decoration:underline;">
+                        Read more on ScienceDaily &rarr;
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- NEWS ITEM 2 -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                style="border:2px solid #EAF0F1;border-radius:18px;margin-bottom:14px;">
+                <tr>
+                  <td style="padding:18px 22px;font-family:Arial,Helvetica,sans-serif;">
+                    <div
+                      style="font-size:12px;font-weight:bold;letter-spacing:0.6px;color:#4C9A3A;text-transform:uppercase;padding-bottom:5px;">
+                      Inorganic Chemistry &middot; Molecular Bonding
+                    </div>
+                    <div
+                      style="font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:25px;font-weight:bold;color:#1F3A42;padding-bottom:8px;">
+                      Chemists Solve 60-Year Mystery by Isolating Stable Oxoboranes!
+                    </div>
+                    <div style="font-size:14px;line-height:22px;color:#4B6169;padding-bottom:12px;">
+                      For more than sixty years, chemists hypothesized the existence of oxoboranes—molecules featuring an ultra-rare triple bond between boron and oxygen—but deemed them far too reactive and short-lived to isolate in the laboratory. Reporting in <em>Nature Chemistry</em>, a team at the University of Würzburg led by Prof. Holger Braunschweig successfully synthesized three room-temperature-stable crystalline oxoboranes. This milestone completes the final missing piece of first-row p-block triple bonds, unlocking new building blocks for catalytic synthesis and materials chemistry.
+                    </div>
+                    <div>
+                      <a href="https://www.sciencedaily.com/releases/2026/11/261104112015.htm" target="_blank"
+                        style="color:#2E7D46;font-weight:bold;font-size:14px;text-decoration:underline;">
+                        Read more on ScienceDaily &rarr;
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- NEWS ITEM 3 -->
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                style="border:2px solid #EAF0F1;border-radius:18px;margin-bottom:6px;">
+                <tr>
+                  <td style="padding:18px 22px;font-family:Arial,Helvetica,sans-serif;">
+                    <div
+                      style="font-size:12px;font-weight:bold;letter-spacing:0.6px;color:#4C9A3A;text-transform:uppercase;padding-bottom:5px;">
+                      Space Medicine &middot; Microgravity Biology
+                    </div>
+                    <div
+                      style="font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:25px;font-weight:bold;color:#1F3A42;padding-bottom:8px;">
+                      "Tumor Avatars in Space" Uncover Vulnerabilities in Zero Gravity!
+                    </div>
+                    <div style="font-size:14px;line-height:22px;color:#4B6169;padding-bottom:12px;">
+                      To uncover how microgravity alters cancer cellular resilience, researchers from the Wake Forest Institute for Regenerative Medicine sent 3D patient-derived colorectal tumor organoids to the International Space Station aboard a NASA cargo mission. In microgravity, cancer cells experience unique mechanical unburdening that shifts genetic expression and weakens drug resistance, providing researchers with biological blueprints to target the same pathways back on Earth with significantly safer, lower drug dosages.
+                    </div>
+                    <div>
+                      <a href="https://www.sciencedaily.com/releases/2026/10/261028143210.htm" target="_blank"
+                        style="color:#2E7D46;font-weight:bold;font-size:14px;text-decoration:underline;">
+                        Read more on ScienceDaily &rarr;
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ── WEEKLY SCIENCE INTERACTIVE ─────────────────────────── -->
+          <tr>
+            <td class="px" align="left" style="padding:32px 44px 0 44px;">
+              <div
+                style="font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#4C9A3A;font-weight:bold;padding-bottom:12px;">
+                Weekly Science Interactive
+              </div>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                style="background-color:#F5FAF2;border:2px solid #CBE6C5;border-radius:20px;overflow:hidden;">
+                <tr>
+                  <td style="padding:24px 26px;font-family:Arial,Helvetica,sans-serif;">
+                    <div
+                      style="font-size:11px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#2E7D46;padding-bottom:6px;">
+                      ⚡ Physics &middot; Electric Circuits &amp; Closed Loops
+                    </div>
+                    <div
+                      style="font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:28px;font-weight:bold;color:#1F3A42;padding-bottom:10px;">
+                      Electric Circuit Loop (/circuits)
+                    </div>
+                    <p style="margin:0 0 14px 0;font-size:14px;line-height:23px;color:#3D5259;">
+                      Every week, we release an interactive science simulator or game on our website so students can experiment with core scientific principles hands-on from home.
+                    </p>
+                    <p style="margin:0 0 16px 0;font-size:14px;line-height:23px;color:#3D5259;">
+                      This week's release is <strong>Electric Circuit Loop</strong>! Explore how charges actually move through a circuit. Zoom in with a microscopic lens to discover that copper wire is already packed with 80 mobile charges before you ever close the switch. Test what happens when you cut the return path after a light bulb, measure flow rates with digital meters to prove charges are never consumed, and connect a jumper wire to complete the loop and light two bulbs.
+                    </p>
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td align="center" bgcolor="#6CC24A" style="border-radius:999px;">
+                          <a href="https://trscienceclub.org/circuits" target="_blank"
+                            style="display:inline-block;padding:12px 28px;font-family:Arial,Helvetica,sans-serif;font-size:14px;font-weight:bold;color:#14351F;text-decoration:none;border-radius:999px;">
+                            Launch Electric Circuit Loop &rarr;
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
+                    <div style="font-size:12px;line-height:18px;color:#6A8088;padding-top:12px;">
+                      Runs directly in the browser on desktop or mobile: <a href="https://trscienceclub.org/circuits"
+                        target="_blank" style="color:#2E7D46;text-decoration:underline;">trscienceclub.org/circuits</a>
+                    </div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ── MASTER DOCUMENT & STUDY RESOURCES ────────────────── -->
+          <tr>
+            <td class="px" align="left" style="padding:28px 44px 0 44px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                style="background-color:#F5FAF2;border:2px solid #CBE6C5;border-radius:20px;">
+                <tr>
+                  <td style="padding:24px 26px;font-family:Arial,Helvetica,sans-serif;">
+                    <div
+                      style="font-size:11px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#2E7D46;padding-bottom:6px;">
+                      Essential Reference &amp; Study Links
+                    </div>
+                    <div
+                      style="font-family:Georgia,'Times New Roman',serif;font-size:20px;line-height:26px;font-weight:bold;color:#1F3A42;padding-bottom:8px;">
+                      TRSC Master Document &amp; Past Lesson Slides
+                    </div>
+                    <p style="margin:0 0 16px 0;font-size:14px;line-height:22px;color:#3D5259;">
+                      Access full event breakdowns, rule guidelines, and external practice resources in our live Master
+                      Document, plus slides and handouts from every previous club workshop.
+                    </p>
+                    <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                      <tr>
+                        <td align="center" bgcolor="#6CC24A" style="border-radius:999px;">
+                          <a href="https://docs.google.com/document/d/1ev0rV0iSfNzGwVkLtUcggu7fINd0rD7nv4nyroO3u9c/edit?tab=t.0#heading=h.4zedv5yo7lxg"
+                            target="_blank"
+                            style="display:inline-block;padding:12px 24px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;color:#14351F;text-decoration:none;border-radius:999px;">
+                            Open Master Document &rarr;
+                          </a>
+                        </td>
+                        <td style="width:12px;"></td>
+                        <td align="center" style="border-radius:999px;border:2px solid #2E7D46;">
+                          <a href="https://drive.google.com/drive/folders/1LYSChBjZh_ZDMTNWjxlhfhE_5LJFgeUI"
+                            target="_blank"
+                            style="display:inline-block;padding:10px 22px;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:bold;color:#2E7D46;text-decoration:none;border-radius:999px;">
+                            Past Lessons Drive &rarr;
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ── CONDENSED CONTACT FOOTER ────────────────────────── -->
+          <tr>
+            <td class="px" align="left" style="padding:32px 44px 36px 44px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"
+                style="background-color:#F5FAF2;border-radius:18px;border:1px solid #D5E8D4;">
+                <tr>
+                  <td
+                    style="padding:20px 24px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:22px;color:#3D5259;">
+                    <div style="font-weight:bold;color:#1F3A42;font-size:15px;padding-bottom:6px;">Questions &amp;
+                      Community Contacts</div>
+                    <div>&bull; <strong>Email:</strong> <a href="mailto:contact@trscienceclub.org"
+                        style="color:#2E7D46;text-decoration:underline;">contact@trscienceclub.org</a> &middot;
+                      <strong>Website:</strong> <a href="https://trscienceclub.org" target="_blank"
+                        style="color:#2E7D46;text-decoration:underline;">trscienceclub.org</a>
+                    </div>
+                    <div>&bull; <strong>WhatsApp Groups:</strong> Turtle Rock, University Park, Bonita Canyon (links in
+                      Master Doc).</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td align="center"
+              style="background-color:#1F3A42;padding:28px 34px;font-family:Arial,Helvetica,sans-serif;">
+              <div style="font-size:13px;line-height:21px;color:#B9CDD3;">
+                <a href="https://trscienceclub.org" target="_blank"
+                  style="color:#6CC24A;text-decoration:none;font-weight:bold;">trscienceclub.org</a>
+                &nbsp;&middot;&nbsp;
+                <a href="mailto:contact@trscienceclub.org"
+                  style="color:#6CC24A;text-decoration:none;font-weight:bold;">contact@trscienceclub.org</a>
+              </div>
+              <div style="font-size:12px;line-height:19px;color:#8FA9B1;padding-top:14px;">
+                You're receiving this because you subscribed on our website or joined the club.
+              </div>
+              <div style="font-size:12px;line-height:19px;color:#8FA9B1;padding-top:10px;">
+                <strong style="color:#B9CDD3;">Not in your inbox?</strong> If this landed in your spam folder,
+                please mark it &ldquo;Not spam&rdquo; so you don&rsquo;t miss future updates.
+              </div>
+              <div style="font-size:12px;line-height:19px;color:#8FA9B1;padding-top:6px;">
+                <a href="{{unsubscribe_link}}" style="color:#8FA9B1;text-decoration:underline;">{{unsubscribe_text}}</a>
+              </div>
+              <div style="font-size:11px;line-height:18px;color:#6E8892;padding-top:14px;">
+                &copy; 2026 Turtle Rock Science Club. All rights reserved.
+              </div>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+
+</html>
