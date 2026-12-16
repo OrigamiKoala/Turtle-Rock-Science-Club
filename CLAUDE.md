@@ -151,7 +151,7 @@ Google Sheet ──[🐢 Website ▸ Publish]──▶ hidden _Published tab (JS
 
 ## Weekly Science Interactives (`/interactives`)
 
-- Top-level page (`src/components/InteractivesPage.tsx`, `src/data/interactives.ts`) accessible from desktop/mobile navbar (`TAB_PATHS.interactives = '/interactives'`) and footer.
+- Top-level page (`src/components/InteractivesPage.tsx`, `src/data/interactives.ts`) reachable by direct URL (`TAB_PATHS.interactives = '/interactives'`); not linked from the navbar or footer.
 - Lists weekly browser-based science tools, simulators, and games released each week, ordered chronologically from oldest to newest.
 - Each interactive entry provides week number, release date, scientific discipline/topic, honest mechanical description, core concepts, and direct launch button.
 - Week 1: Gravity Slingshot (`/slingshot`).
