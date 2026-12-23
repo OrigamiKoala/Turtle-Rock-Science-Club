@@ -793,7 +793,7 @@ export class Ariadne extends Station {
     const dome = new THREE.Mesh(new THREE.SphereGeometry(0.255, 48, 32), glass(0.07));
     dome.renderOrder = 6;
     this.atom.add(dome);
-    this.screen.mesh.position.set(-0.062, TOP + 0.262, 0.2);
+    this.screen.mesh.position.set(-0.062, TOP + 0.262, 0.298);
     this.root.add(this.screen.mesh);
     const kinds = [['Red Parts', '#d2382c'], ['Gray Parts', '#9aa0a3'], ['Blue Parts', '#3f8fe0']];
     kinds.forEach(([label], i) =>

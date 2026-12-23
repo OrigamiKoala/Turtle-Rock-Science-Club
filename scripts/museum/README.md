@@ -12,6 +12,7 @@ venv/bin/python scripts/museum/pack.py  <work dir> public/museum --only life
 
 - `build.py` reads `src/components/museum/layout.json` and `materials.json`, the same files the site uses. It models the rooms in Blender and path-traces the light with Cycles. Leave out `--only` to do all six rooms. Each room takes from several minutes up to about half an hour on four CPU cores.
 - `pack.py` denoises the lightmaps (Open Image Denoise, included with `bpy`), writes them as WebP, and compresses the models. It needs `npx @gltf-transform/cli`. `--gt` sets the command.
+- `build.py --keeplm` keeps the last lightmaps and only redoes the light on furniture and case objects.
 - After you move anything in `layout.json`, run `npm run test:museum`. It checks that every table and case can still be reached on foot.
 
 `<work dir>` holds the downloads, which are not committed:

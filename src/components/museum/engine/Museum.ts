@@ -275,6 +275,17 @@ export class Museum {
   }
 
   private buildMoon() {
+    // a thin dark trim where wall meets ceiling: the two are separate meshes and leave pinholes along the seam
+    const trims = ROOMS.filter((r) => r !== 'atrium').flatMap((r) => {
+      const { x, z, h } = layout.rooms[r];
+      const [w, d, t] = [x[1] - x[0], z[1] - z[0], 0.05];
+      const at = (bw: number, bd: number, px: number, pz: number) => [bw, bd, px, h - t / 2 + 0.005, pz];
+      const [cx, cz] = [(x[0] + x[1]) / 2, (z[0] + z[1]) / 2];
+      return [at(w, t, cx, z[0] + t / 2), at(w, t, cx, z[1] - t / 2), at(t, d, x[0] + t / 2, cz), at(t, d, x[1] - t / 2, cz)];
+    });
+    const trim = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.05, 1), new THREE.MeshBasicMaterial({ color: 0x060708 }), trims.length);
+    trims.forEach(([bw, bd, px, py, pz], i) => trim.setMatrixAt(i, new THREE.Matrix4().makeScale(bw, 1, bd).setPosition(px, py, pz)));
+    this.stat.add(trim);
     const M = layout.moon;
     const col = this.bank.get('moon_color.webp', true);
     const nrm = this.bank.get('moon_normal.webp', false);

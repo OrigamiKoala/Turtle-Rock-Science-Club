@@ -538,9 +538,25 @@ def settle(pos, nrm, edges, E, rounds, k):
     M = near(); dark = V.mean(1) < .3 * M.mean(1); V[dark] = .45 * M[dark]      # a corner touching another solid reads zero; one black corner would smear over its whole cell
     for _ in range(rounds): V = V * (1 - k) + near() * k
     return V[inv]
+class matte:
+    """While one prop bakes, make it plain and non-metal. The bake asks for incoming light, but Cycles
+    gets that by dividing by the diffuse color, so metal or black materials would store no light at all."""
+    def __init__(s, ob): s.t = [m.node_tree for m in ob.data.materials if m and m.node_tree]; s.undo = []
+    def __enter__(s):
+        for t in s.t:
+            for b in [n for n in t.nodes if n.type == 'BSDF_PRINCIPLED']:
+                for k, v in (('Base Color', (.6, .6, .6, 1)), ('Metallic', 0)):
+                    i = b.inputs[k]; src = i.links[0].from_socket if i.links else None
+                    s.undo.append((t, i, src, tuple(i.default_value) if k == 'Base Color' else i.default_value))
+                    if src: t.links.remove(i.links[0])
+                    i.default_value = v
+    def __exit__(s, *_):
+        for t, i, src, v in s.undo:
+            i.default_value = v
+            if src: t.links.new(src, i)
 t0 = time.time()
 if BAKE:
-    for r in rooms:
+    for r in [] if '--keeplm' in sys.argv else rooms:           # --keeplm: only redo the light on furniture and props
         ob = objs_lm[r]; n = max(64, int(LMRES[r] * RES)); img = bpy.data.images.new('L_' + r, n, n, float_buffer=True, is_data=True)
         for m in ob.data.materials:
             nd = m.node_tree.nodes.new('ShaderNodeTexImage'); nd.image = img; nd.name = 'BAKE'; m.node_tree.nodes.active = nd
@@ -555,7 +571,8 @@ if BAKE:
             for i in reversed([i for i, x in enumerate(ob.data.color_attributes) if x.name != 'Lit']): ob.data.color_attributes.remove(ob.data.color_attributes[i])
             ob.data.color_attributes.active_color = ob.data.color_attributes['Lit']
             ob.data.color_attributes.render_color_index = 0      # what the exporter writes
-            only(ob); bpy.ops.object.bake(type='DIFFUSE', target='VERTEX_COLORS')
+            only(ob)
+            with matte(ob): bpy.ops.object.bake(type='DIFFUSE', target='VERTEX_COLORS')
             ca = ob.data.color_attributes['Lit']; n = len(ca.data); a = np.empty(n * 4, 'f'); ca.data.foreach_get('color', a); a = a.reshape(n, 4)
             me = ob.data; pos = np.empty(n * 3, 'f'); me.vertices.foreach_get('co', pos); pos = pos.reshape(n, 3); nr = np.empty(n * 3, 'f')
             if ob in objs_vl.values(): nr = np.array([(x, -z, y) for x, y, z in VL[r].n], 'f')
