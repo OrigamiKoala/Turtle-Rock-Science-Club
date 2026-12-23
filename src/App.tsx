@@ -28,9 +28,13 @@ import LoginModal from './components/LoginModal';
 import ResetPasswordModal from './components/ResetPasswordModal';
 import SignupModal from './components/SignupModal';
 import EcologyGame from './components/EcologyGame';
+
 import HomeAnnouncements from './components/HomeAnnouncements';
 
 import { Trophy, Star, MailCheck, Mail, X, Loader2 } from 'lucide-react';
+
+// three.js and the museum's own code are only fetched when someone opens /museum
+const MuseumPage = React.lazy(() => import('./components/museum/MuseumPage'));
 
 // Every main-nav tab gets a real URL, so reloading or sharing a link doesn't
 // dump the visitor back on the homepage. /titration, /join and /admin are
@@ -127,7 +131,8 @@ export default function App() {
   // directly, not through the nav. See CLAUDE.md's Admin Hub section.
   const isAdminPage = pathname === '/admin' || pathname.startsWith('/admin');
   const isEcologyPage = pathname === '/ecology' || pathname === '/ecology/' || pathname.startsWith('/ecology');
-  const isHomeHero = currentTab === 'home' && !isTitrationPage && !isSlingshotPage && !isCruciblePage && !isCircuitPage && !isJoinPage && !isAdminPage && !isEcologyPage;
+  const isMuseumPage = pathname === '/museum' || pathname.startsWith('/museum/');
+  const isHomeHero = currentTab === 'home' && !isTitrationPage && !isSlingshotPage && !isCruciblePage && !isCircuitPage && !isJoinPage && !isAdminPage && !isEcologyPage && !isMuseumPage;
   // Drives the Hero scroll sequence across moments. Only active
   // (listens for wheel/touch/key input, locks document scroll) while
   // isHomeHero is true.
@@ -467,6 +472,14 @@ export default function App() {
 
   if (isEcologyPage) {
     return <EcologyGame />;
+  }
+
+  if (isMuseumPage) {
+    return (
+      <React.Suspense fallback={<div className="fixed inset-0 bg-[#0b1417]" />}>
+        <MuseumPage userProfile={userProfile} onUpdateXp={handleUpdateXp} onExit={() => navigateTo('/interactives', 'interactives')} />
+      </React.Suspense>
+    );
   }
 
   // A genuine separate screen, not a modal over the rest of the site — no

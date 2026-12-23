@@ -11,7 +11,8 @@
     "lint": "tsc --noEmit",
     "test:slingshot": "tsx scripts/check-slingshot.mjs",
     "test:crucible": "tsx scripts/check-crucible.mjs",
-    "test:circuits": "tsx scripts/check-circuits.mjs"
+    "test:circuits": "tsx scripts/check-circuits.mjs",
+    "test:museum": "tsx scripts/check-museum.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
