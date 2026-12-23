@@ -36,7 +36,16 @@ export class Pendulum extends Station {
     const brass = new THREE.MeshPhysicalMaterial({ color: '#c99a45', roughness: 0.14, metalness: 1, clearcoat: 0.4 });
     this.bob.add(ball(0.17, brass, 0, 0, 0, 64), rod(0.02, 0.07, brass, 0, 0.19, 0), mesh(new THREE.ConeGeometry(0.02, 0.12, 24), brass, 0, -0.2, 0));
     this.bob.children[2].rotation.x = Math.PI;
-    this.wire = rod(0.0035, 1, std('#d9dcdd', 0.3, 0.9));
+    // A flat ribbon that turns to face the viewer. A round cable is thinner than a pixel from the next room,
+    // and its edge-on faces get such poor depth values that it shows through walls.
+    this.wire = new THREE.Mesh(new THREE.PlaneGeometry(0.007, 1), std('#d9dcdd', 0.3, 0.9));
+    this.wire.onBeforeRender = (_r, _s, cam) => {
+      const y = V(0, 1, 0).applyQuaternion(this.wire.getWorldQuaternion(new THREE.Quaternion()));
+      const at = this.wire.getWorldPosition(V(0, 0, 0));
+      const to = cam.getWorldPosition(V(0, 0, 0)).sub(at);
+      const x = V(0, 0, 0).crossVectors(y, to).normalize();
+      this.wire.matrixWorld.makeBasis(x, y, V(0, 0, 0).crossVectors(x, y)).scale(V(1, this.wire.scale.y, 1)).setPosition(at);
+    };
     this.wire.castShadow = false;
     this.root.add(this.bob, this.wire, rod(0.16, 0.05, std('#24272a', 0.4, 0.7), 0, TOPY + 0.02, 0));
     const pm = std('#f0ebdc', 0.35);

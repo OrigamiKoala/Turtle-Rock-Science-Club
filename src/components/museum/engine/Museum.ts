@@ -204,6 +204,8 @@ export class Museum {
             src.envMapIntensity = 1;
             // the dinosaur's photographed colour is very orange once warm light is added on top
             if (src.name.startsWith('default')) src.color.setRGB(1.25, 1.45, 1.75);
+            // and the pale capsule sits right under three spotlights
+            if (src.name.startsWith('Default OBJ')) src.color.setScalar(0.55);
             patchBaked(src, 'vl', this.roomU[r]);
             src.userData.room = r;
           }
@@ -275,17 +277,43 @@ export class Museum {
   }
 
   private buildMoon() {
-    // a thin dark trim where wall meets ceiling: the two are separate meshes and leave pinholes along the seam
-    const trims = ROOMS.filter((r) => r !== 'atrium').flatMap((r) => {
+    // The rooms are many separate faces, so rounding leaves pinholes along seams. Two dark layers hide them:
+    // a thin trim where wall meets ceiling, and a core inside each wall that has a doorway.
+    type Box = [w: number, h: number, d: number, x: number, y: number, z: number];
+    const dark: Box[] = [];
+    for (const r of ROOMS) {
+      if (r === 'atrium') continue;
       const { x, z, h } = layout.rooms[r];
-      const [w, d, t] = [x[1] - x[0], z[1] - z[0], 0.05];
-      const at = (bw: number, bd: number, px: number, pz: number) => [bw, bd, px, h - t / 2 + 0.005, pz];
+      const [w, d, t, y] = [x[1] - x[0], z[1] - z[0], 0.05, h - 0.02];
       const [cx, cz] = [(x[0] + x[1]) / 2, (z[0] + z[1]) / 2];
-      return [at(w, t, cx, z[0] + t / 2), at(w, t, cx, z[1] - t / 2), at(t, d, x[0] + t / 2, cz), at(t, d, x[1] - t / 2, cz)];
-    });
-    const trim = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.05, 1), new THREE.MeshBasicMaterial({ color: 0x060708 }), trims.length);
-    trims.forEach(([bw, bd, px, py, pz], i) => trim.setMatrixAt(i, new THREE.Matrix4().makeScale(bw, 1, bd).setPosition(px, py, pz)));
-    this.stat.add(trim);
+      dark.push([w, t, t, cx, y, z[0] + t / 2], [w, t, t, cx, y, z[1] - t / 2], [t, t, d, x[0] + t / 2, y, cz], [t, t, d, x[1] - t / 2, y, cz]);
+    }
+    const walls = new Map<string, typeof layout.doors>();
+    for (const q of layout.doors) {
+      const k = q.axis === 'x' ? `x${q.at[0]}` : `z${q.at[0]},${Math.sign(q.c)}`;
+      walls.set(k, [...(walls.get(k) ?? []), q]);
+    }
+    for (const list of walls.values()) {
+      const { axis, at, a, b } = list[0];
+      const [A, B] = [layout.rooms[a as RoomId], layout.rooms[b as RoomId]];
+      const along = axis === 'x' ? 'z' : 'x';
+      const [lo, hi] = [Math.min(A[along][0], B[along][0]), Math.max(A[along][1], B[along][1])];
+      const [mid, thick, H] = [(at[0] + at[1]) / 2, at[1] - at[0] - 0.1, Math.max(A.h, B.h) - 0.1];
+      const put = (u0: number, u1: number, y0: number, y1: number) => {
+        const [l, u, y] = [u1 - u0, (u0 + u1) / 2, (y0 + y1) / 2];
+        dark.push(axis === 'x' ? [thick, y1 - y0, l, mid, y, u] : [l, y1 - y0, thick, u, y, mid]);
+      };
+      let from = lo;
+      for (const q of [...list].sort((m, n) => m.c - n.c)) {
+        put(from, q.c - q.w / 2 - 0.02, 0, H);
+        put(q.c - q.w / 2 - 0.02, q.c + q.w / 2 + 0.02, q.h + 0.02, H);
+        from = q.c + q.w / 2 + 0.02;
+      }
+      put(from, hi, 0, H);
+    }
+    const seams = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: 0x060708 }), dark.length);
+    dark.forEach(([w, h, d, x, y, z], i) => seams.setMatrixAt(i, new THREE.Matrix4().makeScale(w, h, d).setPosition(x, y, z)));
+    this.stat.add(seams);
     const M = layout.moon;
     const col = this.bank.get('moon_color.webp', true);
     const nrm = this.bank.get('moon_normal.webp', false);
