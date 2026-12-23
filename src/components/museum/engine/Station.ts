@@ -43,8 +43,7 @@ export abstract class Station {
     public host: StationHost,
     public spec: StationSpec,
   ) {
-    const { w, d, form } = spec;
-    void w;
+    const { d, form } = spec;
     this.ink = DARK.includes(spec.id) ? '#e4e2da' : '#1d2224';
     this.deck.position.set(0, 0.861, d / 2 - 0.17);
     this.deck.rotation.x = Math.atan2(0.12, 0.34);

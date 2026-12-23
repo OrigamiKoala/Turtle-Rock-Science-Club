@@ -153,8 +153,6 @@ export class Museum {
       THREE.DefaultLoadingManager.onLoad = () => res();
     });
     const lm: Partial<Record<RoomId, THREE.Texture>> = {};
-    const small = matchMedia('(pointer: coarse)').matches;
-    void small;
     for (const r of ROOMS) {
       const t = this.bank.get(`lm_${r}.webp`, false, false);
       t.channel = 1;

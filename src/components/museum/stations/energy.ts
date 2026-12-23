@@ -206,7 +206,6 @@ function onLoop(u: number): [number, number] {
   }
   return LOOP[0];
 }
-const uAt = (x: number, back: boolean) => (back ? 0.52 + (x + 0.98) : 0.52 + 1.96 + 0.6 + (0.98 - x)) / LEN;
 const WY = TOP + 0.05;
 
 /** A loop of clear tube full of beads, driven by the Circuit Loop engine. */
@@ -247,8 +246,7 @@ export class Circuits extends Station {
     bat.rotation.x = -Math.PI / 2;
     g.add(bat);
     // switches: A before the bulb, B after it
-    for (const [i, x, z, u] of [[0, -0.55, -0.42, 0], [1, 0.5, 0.18, 0]] as const) {
-      void u;
+    for (const [i, x, z] of [[0, -0.55, -0.42], [1, 0.5, 0.18]] as const) {
       const sw = new THREE.Group();
       sw.position.set(x, WY, z);
       sw.add(mesh(roundedBox(0.2, 0.022, 0.07, 0.004), std('#2a2523', 0.55), 0, -0.018, 0));

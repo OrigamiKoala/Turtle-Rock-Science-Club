@@ -338,7 +338,6 @@ export class Titration extends Station {
   private pink = 0;
   private flash = 0;
   private stirred = 0;
-  private falling: { m: THREE.Mesh; y: number }[] = [];
   private column: THREE.Mesh;
   private flask: THREE.MeshPhysicalMaterial;
   private body: THREE.Mesh;
@@ -556,7 +555,6 @@ export class Crucible extends Station {
   private amt = [2, 2];
   private flo: Floater[] = [];
   private queue: { t: number; at: THREE.Vector3; take: Floater[]; fired: boolean }[] = [];
-  private fused = false;
   private phase: 'load' | 'run' | 'done' = 'load';
   private t = 0;
   private box = V(0.3, 0.27, 0.22);
@@ -874,8 +872,7 @@ export class Ariadne extends Station {
       g.fillText('20,000 times wider than its center', 36, 458);
     });
   }
-  update(dt: number, t: number) {
-    void dt;
+  update(_dt: number, t: number) {
     const k = this.host.reduceMotion ? 0 : t;
     this.nuc.rotation.y = k * 0.3;
     for (const q of this.els) {

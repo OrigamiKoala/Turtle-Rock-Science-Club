@@ -1,4 +1,4 @@
-import { std, glow, glass } from '../engine/materials';
+import { std, glow } from '../engine/materials';
 import { Station, StationHost, StationSpec, TOP } from '../engine/Station';
 import { Screen, decal, font, mesh, onPlane, roundedBox } from '../engine/widgets';
 import { Geno, Pop, QUAKE_MAP, SEISMO, gapToKm, isTeal, makeQuake, pup, runIsland, shakeGap } from '../sims';
@@ -745,4 +745,3 @@ export class EpicenterTable extends Station {
     return { km: SEISMO.map((_, i) => gapToKm(shakeGap(this.dist(i)))), pin: this.quake };
   }
 }
-void glass;

@@ -154,10 +154,8 @@ export function roundedBox(w: number, h: number, d: number, r = 0.005, seg = 2) 
   // grid lines go to the edges of the rounding, not evenly across the face
   const remap = (t: number, hs: number) => {
     const i = Math.round((t / (2 * hs) + 0.5) * N);
-    const k = seg + 0.5;
     const s = i <= seg ? -1 : 1;
     const q = i <= seg ? (seg - i) / seg : (i - seg - 1) / seg;
-    void k;
     return s * (hs - r + r * q);
   };
   for (let i = 0; i < p.count; i++) {

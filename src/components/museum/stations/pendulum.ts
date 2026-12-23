@@ -1,4 +1,4 @@
-import { glow, std } from '../engine/materials';
+import { std } from '../engine/materials';
 import { Station, StationHost, StationSpec } from '../engine/Station';
 import { Screen, font, mesh, roundedBox } from '../engine/widgets';
 import { swingTurn } from '../sims';
@@ -28,7 +28,6 @@ export class Pendulum extends Station {
   private kLat;
   private kRate;
   private won = false;
-  private outside = false;
 
   constructor(h: StationHost, s: StationSpec) {
     super(h, s);
@@ -93,7 +92,6 @@ export class Pendulum extends Station {
     this.going = true;
     this.ph = 0;
     this.amp = AMP;
-    this.outside = true;
     this.host.sfx('soft');
   }
   private angle() {
@@ -136,7 +134,6 @@ export class Pendulum extends Station {
         }
       }
     }
-    this.outside = out;
     for (const p of this.pins) {
       if (p.dir && p.fall < 1) p.fall = Math.min(1, p.fall + dt * 2.6);
       p.o.rotation.z = -Math.PI * 0.488 * p.fall * p.fall;
@@ -214,4 +211,3 @@ export class Pendulum extends Station {
     });
   }
 }
-void glow;
