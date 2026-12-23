@@ -104,6 +104,32 @@ export default function InteractivesPage({ onNavigate }: InteractivesPageProps) 
           );
         })}
       </div>
+
+      <article id="interactive-card-museum" className="overflow-hidden rounded-[28px] border-2 border-[#1F3A42]/8 bg-white shadow-[0_8px_24px_rgba(31,58,66,0.06)]">
+        <img src={`${import.meta.env.BASE_URL}museum/card.webp`} alt="The museum's main hall, with a Triceratops skeleton under a glass roof" width={1600} height={700} loading="lazy" className="block h-auto w-full" />
+        <div className="space-y-4 p-6 sm:p-8">
+          <h3 className="font-display font-bold text-2xl sm:text-3xl text-[#1F3A42]">The Science Museum</h3>
+          <p className="text-sm sm:text-base text-[#4B6169] leading-relaxed max-w-4xl">
+            Walk through six halls in 3D. Sixteen tables have puzzles you work with your hands, and most of them open a full game from this site. The skeletons and tools in the cases are 3D scans and models.
+          </p>
+          <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-[#1F3A42]/8">
+            <p className="text-xs text-[#9AA6A6] font-sans">A large download, so a computer on Wi-Fi works best.</p>
+            <a
+              href="/museum"
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                e.preventDefault();
+                onNavigate('/museum');
+              }}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-display font-bold text-xs sm:text-sm bg-[#6CC24A] text-[#14351F] hover:bg-[#5bb33b] transition-all shadow-[0_3px_0_#4C9A3A] active:translate-y-0.5 cursor-pointer"
+              style={{ textDecoration: 'none' }}
+            >
+              <span>Visit the Museum</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </div>
+      </article>
     </section>
   );
 }

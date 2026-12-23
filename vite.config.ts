@@ -19,6 +19,7 @@ function spaFallbackPlugin(): Plugin {
           'circuits',
           'circuit',
           'interactives',
+          'museum',
           'admin',
           'join',
           'events',

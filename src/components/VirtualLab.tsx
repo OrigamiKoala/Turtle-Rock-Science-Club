@@ -1,18 +1,6 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { UserProfile, GameId, GameProgress, EMPTY_GAME_PROGRESS } from '../types';
-import OrbitalSlingshot from './games/OrbitalSlingshot';
-import MoleculeBuilder from './games/MoleculeBuilder';
-import RobotProgrammer from './games/RobotProgrammer';
-import ChemTextAdventure from './games/ChemTextAdventure';
-import Lightbender from './games/Lightbender';
-import ShortCircuit from './games/ShortCircuit';
-import Epicenter from './games/Epicenter';
-import CritterRanch from './games/CritterRanch';
-import IslandKeeper from './games/IslandKeeper';
-import StarlightDecoder from './games/StarlightDecoder';
-import ReactorLine from './games/ReactorLine';
-import SFCave from './games/SFCave';
-import SortSquad from './games/SortSquad';
+import React, { useState } from 'react';
+import { UserProfile, GameId } from '../types';
+import { GAME_VIEWS, useGameProgress } from './games/GameView';
 import { Orbit, FlaskConical, Bot, ScrollText, Lock, Eye, Zap, Activity, Dna, Leaf, Telescope, Factory, Flashlight, ArrowUpDown } from 'lucide-react';
 
 interface VirtualLabProps {
@@ -39,32 +27,8 @@ const GAMES: { id: GameId; title: string; tagline: string; field: string; icon: 
 export default function VirtualLab({ userProfile, onUpdateXp }: VirtualLabProps) {
   const [activeGame, setActiveGame] = useState<GameId>('orbit');
 
-  const [gameProgress, setGameProgress] = useState<GameProgress>(() => {
-    try {
-      const saved = localStorage.getItem('tr_sc_game_progress');
-      if (saved) return { ...EMPTY_GAME_PROGRESS, ...JSON.parse(saved) };
-    } catch (e) { console.error('Failed reading game progress from storage', e); }
-    return EMPTY_GAME_PROGRESS;
-  });
-
-  useEffect(() => { localStorage.setItem('tr_sc_game_progress', JSON.stringify(gameProgress)); }, [gameProgress]);
-
-  const makeSolveHandler = useCallback(
-    (gameId: GameId, badge: string) => (levelIndex: number) => {
-      // The dedupe check now runs before the side effect, not inside the
-      // setGameProgress updater — an updater function must stay pure, and
-      // StrictMode's dev-mode double-invocation of updaters was double-firing
-      // onUpdateXp (and the level-up/badge effects it triggers) the first
-      // time a level was solved.
-      if (gameProgress[gameId].includes(levelIndex)) return;
-      onUpdateXp(10 + levelIndex * 5, badge);
-      setGameProgress((prev) => {
-        if (prev[gameId].includes(levelIndex)) return prev;
-        return { ...prev, [gameId]: [...prev[gameId], levelIndex] };
-      });
-    },
-    [onUpdateXp, gameProgress]
-  );
+  const { gameProgress, solveHandler } = useGameProgress(onUpdateXp);
+  const { View } = GAME_VIEWS[activeGame];
 
   const active = GAMES.find((g) => g.id === activeGame) as (typeof GAMES)[number];
 
@@ -97,19 +61,7 @@ export default function VirtualLab({ userProfile, onUpdateXp }: VirtualLabProps)
       </div>
 
       <div className="rounded-[28px] border-2 border-[#1F3A42]/8 bg-white p-5 sm:p-7">
-        {activeGame === 'orbit' && <OrbitalSlingshot solvedLevels={gameProgress.orbit} onSolve={makeSolveHandler('orbit', 'Navigator')} />}
-        {activeGame === 'molecule' && <MoleculeBuilder solvedLevels={gameProgress.molecule} onSolve={makeSolveHandler('molecule', 'Chemist')} />}
-        {activeGame === 'robot' && <RobotProgrammer solvedLevels={gameProgress.robot} onSolve={makeSolveHandler('robot', 'Engineer')} />}
-        {activeGame === 'optics' && <Lightbender solvedLevels={gameProgress.optics} onSolve={makeSolveHandler('optics', 'Optician')} />}
-        {activeGame === 'circuit' && <ShortCircuit solvedLevels={gameProgress.circuit} onSolve={makeSolveHandler('circuit', 'Sparky')} />}
-        {activeGame === 'seismo' && <Epicenter solvedLevels={gameProgress.seismo} onSolve={makeSolveHandler('seismo', 'Seismologist')} />}
-        {activeGame === 'genetics' && <CritterRanch solvedLevels={gameProgress.genetics} onSolve={makeSolveHandler('genetics', 'Geneticist')} />}
-        {activeGame === 'ecology' && <IslandKeeper solvedLevels={gameProgress.ecology} onSolve={makeSolveHandler('ecology', 'Ecologist')} />}
-        {activeGame === 'spectra' && <StarlightDecoder solvedLevels={gameProgress.spectra} onSolve={makeSolveHandler('spectra', 'Astrophysicist')} />}
-        {activeGame === 'reactor' && <ReactorLine solvedLevels={gameProgress.reactor} onSolve={makeSolveHandler('reactor', 'Chemical Engineer')} />}
-        {activeGame === 'cave' && <SFCave solvedLevels={gameProgress.cave} onSolve={makeSolveHandler('cave', 'Spelunker')} />}
-        {activeGame === 'sort' && <SortSquad solvedLevels={gameProgress.sort} onSolve={makeSolveHandler('sort', 'Algorithmist')} />}
-        {activeGame === 'adventure' && <ChemTextAdventure solvedLevels={gameProgress.adventure} onSolve={makeSolveHandler('adventure', 'Adventurer')} />}
+        <View key={activeGame} solvedLevels={gameProgress[activeGame]} onSolve={solveHandler(activeGame)} />
       </div>
 
       {userProfile.level === 0 && (
